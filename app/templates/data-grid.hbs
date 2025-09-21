@@ -1,0 +1,56 @@
+{{page-title "MATRIX - Data Grid"}}
+
+<div class="p-6">
+  <div class="max-w-7xl mx-auto">
+    {{!-- Header --}}
+    <div class="mb-8">
+      <div class="flex items-center mb-4">
+        <LinkTo @route="home" class="inline-flex items-center text-sm text-text-and-icons hover:text-titles-and-attributes transition-colors">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Back to Home
+        </LinkTo>
+      </div>
+      <h1 class="text-4xl font-bold text-titles-and-attributes mb-2">
+        Data Grid
+      </h1>
+      <p class="text-lg text-text-and-icons">
+        Interactive data visualization with AG Grid
+      </p>
+    </div>
+
+    {{!-- AG Grid Container --}}
+    <div class="card-hover bg-surface-md rounded-lg border border-border-primary shadow-sm">
+      <div class="p-4 border-b border-border-primary">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold text-titles-and-attributes">Matrix Data</h2>
+          <div class="flex space-x-2">
+            <button class="btn-press px-4 py-2 bg-surface-md hover:bg-surface-hover text-titles-and-attributes rounded-lg border border-border-primary transition-colors" type="button">
+              Export
+            </button>
+            <button class="btn-press px-4 py-2 bg-surface-md hover:bg-surface-hover text-titles-and-attributes rounded-lg border border-border-primary transition-colors" type="button">
+              Filter
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      {{!-- AG Grid Component --}}
+      <AgGrid 
+        @columnDefs={{this.columnDefs}}
+        @rowData={{this.rowData}}
+        @gridOptions={{this.gridOptions}}
+      />
+    </div>
+
+    {{!-- Sample Data Info --}}
+    <div class="mt-6 card-hover bg-surface-md p-4 rounded-lg border border-border-primary">
+      <h3 class="text-lg font-medium text-titles-and-attributes mb-2">Sample Data</h3>
+      <p class="text-text-and-icons">
+        This grid displays sample data from the Matrix. The data includes various metrics and information
+        that can be sorted, filtered, and manipulated using AG Grid's powerful features.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<button
+  class="
+    flex whitespace-nowrap bg-surface-elevated hover:bg-surface-hover text-titles-and-attributes
+    focus:outline-none p-3 rounded-lg border border-border-primary transition-colors" 
+  type="button" 
+  {{on 'click' this.toggle}}
+>
+  <span class="mr-2">
+    {{#if (eq this.currentTheme 'light')}}
+      🌙
+    {{else}}
+      ☀️
+    {{/if}}
+  </span>
+  {{#if (eq this.currentTheme 'light')}}
+    Switch to Dark
+  {{else}}
+    Switch to Light
+  {{/if}}
+</button>

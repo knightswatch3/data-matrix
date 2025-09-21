@@ -1,0 +1,49 @@
+{
+  "name": "MATRIX Ember App",
+  "image": "node:20-alpine",
+  
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "emberjs.emberjs",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-json"
+      ],
+      "settings": {
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      }
+    }
+  },
+
+  "postCreateCommand": "apk add --no-cache python3 make g++ git inotify-tools bash && yarn install",
+
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+    "source=${localWorkspaceFolder}/node_modules,target=/workspace/node_modules,type=bind,consistency=cached"
+  ],
+
+  "workspaceFolder": "/workspace",
+
+  "forwardPorts": [4200],
+
+  "portsAttributes": {
+    "4200": {
+      "label": "Ember Dev Server",
+      "onAutoForward": "notify"
+    }
+  },
+
+  "postStartCommand": "yarn start",
+
+  "remoteUser": "root"
+}
+

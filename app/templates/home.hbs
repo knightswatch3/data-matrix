@@ -1,0 +1,72 @@
+{{page-title "MATRIX - Home"}}
+
+<div class="min-h-screen w-full bg-surface-base p-6 flex flex-col">
+  <div class="w-full flex-1 flex flex-col">
+    {{!-- Header --}}
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-titles-and-attributes mb-2">
+        Home
+      </h1>
+      <p class="text-lg text-text-and-icons">
+        Welcome to the MATRIX control center
+      </p>
+    </div>
+
+    {{!-- Stats Grid --}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      {{#each this.metrics as |metric|}}
+        <div class="stagger-card card-hover bg-surface-md p-6 rounded-lg border border-border-primary shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <div class="w-10 h-10 {{metric.bgColor}} rounded-lg flex items-center justify-center">
+                  <span class="text-lg icon-bounce">{{metric.icon}}</span>
+                </div>
+              </div>
+              <div class="ml-4">
+                <p class="text-sm font-medium text-text-and-icons">{{metric.label}}</p>
+                <p class="text-2xl font-bold text-titles-and-attributes">{{metric.value}}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-medium {{metric.changeColor}}">{{metric.change}}</span>
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    {{!-- Quick Actions --}}
+    <div class="card-hover bg-surface-md p-6 rounded-lg border border-border-primary shadow-sm flex-1">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-semibold text-titles-and-attributes">Quick Actions</h2>
+        <span class="text-sm text-text-and-icons">Choose your next step</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+        {{#each this.quickActions as |action|}}
+          <LinkTo 
+            @route={{action.route}} 
+            class="card-hover group flex items-center p-4 bg-surface-hover hover:bg-surface-md rounded-lg transition-all duration-200 hover:shadow-md border border-transparent hover:border-border-primary"
+          >
+            <div class="flex-shrink-0">
+              <div class="w-12 h-12 {{action.bgColor}} rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+                <span class="text-xl icon-bounce">{{action.icon}}</span>
+              </div>
+            </div>
+            <div class="ml-4 flex-1">
+              <h3 class="font-semibold text-titles-and-attributes group-hover:text-text-and-icons transition-colors">
+                {{action.title}}
+              </h3>
+              <p class="text-sm text-text-and-icons">{{action.description}}</p>
+            </div>
+            <div class="ml-2">
+              <svg class="w-5 h-5 text-text-and-icons group-hover:text-titles-and-attributes transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </LinkTo>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</div>

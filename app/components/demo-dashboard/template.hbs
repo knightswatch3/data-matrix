@@ -1,0 +1,95 @@
+<div class="min-h-screen bg-surface-md p-6">
+  <div class="max-w-7xl mx-auto">
+    {{!-- Header --}}
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-titles-and-attributes mb-2">
+        AG-Grid Dashboard (Live Reload Working!)
+      </h1>
+      <p class="text-lg text-titles-and-attributes-secondary">
+        Built with Ember.js, TypeScript, and Toucan Design System
+      </p>
+    </div>
+
+    {{!-- Stats Cards --}}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      {{#each this.cards as |card|}}
+        <div class="{{card.color}} p-6 rounded-lg border border-border-primary">
+          <h3 class="text-sm font-medium text-titles-and-attributes-secondary mb-2">
+            {{card.title}}
+          </h3>
+          <p class="text-3xl font-bold text-titles-and-attributes">
+            {{card.value}}
+          </p>
+        </div>
+      {{/each}}
+    </div>
+
+    {{!-- Main Content Area --}}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {{!-- Left Column --}}
+      <div class="lg:col-span-2 space-y-6">
+        {{!-- Chart Placeholder --}}
+        <div class="bg-surface-base p-6 rounded-lg border border-border-primary">
+          <h2 class="text-xl font-semibold text-titles-and-attributes mb-4">
+            Data Visualization
+          </h2>
+          <div class="h-64 bg-surface-elevated rounded flex items-center justify-center">
+            <p class="text-titles-and-attributes-secondary">
+              Chart would go here
+            </p>
+          </div>
+        </div>
+
+        {{!-- Data Table Placeholder --}}
+        <div class="bg-surface-base p-6 rounded-lg border border-border-primary">
+          <h2 class="text-xl font-semibold text-titles-and-attributes mb-4">
+            Recent Activity
+          </h2>
+          <div class="space-y-3">
+            {{#each (array "User login" "Data export" "Report generated" "Settings updated") as |activity|}}
+              <div class="flex items-center justify-between p-3 bg-surface-elevated rounded">
+                <span class="text-titles-and-attributes">{{activity}}</span>
+                <span class="text-sm text-titles-and-attributes-secondary">2 min ago</span>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+
+      {{!-- Right Column --}}
+      <div class="space-y-6">
+        {{!-- Quick Actions --}}
+        <div class="bg-surface-base p-6 rounded-lg border border-border-primary">
+          <h2 class="text-xl font-semibold text-titles-and-attributes mb-4">
+            Quick Actions
+          </h2>
+          <div class="space-y-3">
+            <button class="w-full bg-surface-elevated hover:bg-surface-hover text-titles-and-attributes p-3 rounded text-left transition-colors" type="button">
+              Export Data
+            </button>
+            <button class="w-full bg-surface-elevated hover:bg-surface-hover text-titles-and-attributes p-3 rounded text-left transition-colors" type="button">
+              Generate Report
+            </button>
+            <button class="w-full bg-surface-elevated hover:bg-surface-hover text-titles-and-attributes p-3 rounded text-left transition-colors" type="button">
+              View Analytics
+            </button>
+          </div>
+        </div>
+
+        {{!-- Notifications --}}
+        <div class="bg-surface-base p-6 rounded-lg border border-border-primary">
+          <h2 class="text-xl font-semibold text-titles-and-attributes mb-4">
+            Notifications
+          </h2>
+          <div class="space-y-3">
+            {{#each (array "System update available" "New user registered" "Backup completed") as |notification|}}
+              <div class="p-3 bg-surface-elevated rounded">
+                <p class="text-sm text-titles-and-attributes">{{notification}}</p>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
