@@ -100,3 +100,118 @@
 .icon-bounce:hover {
   transform: scale(1.1);
 }
+
+/* Loading spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* AG Grid Custom Styling */
+.ag-grid-container {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ag-theme-alpine {
+  --ag-header-background-color: var(--color-surface-inner);
+  --ag-background-color: var(--color-surface-base);
+  --ag-foreground-color: var(--color-text-and-icons);
+  --ag-border-color: var(--color-border-primary);
+  --ag-header-foreground-color: var(--color-titles-and-attributes);
+  --ag-odd-row-background-color: var(--color-surface-md);
+  --ag-row-hover-color: var(--color-surface-hover);
+  --ag-selected-row-background-color: var(--color-surface-hover);
+  --ag-header-cell-hover-background-color: var(--color-surface-hover);
+  --ag-header-cell-moving-background-color: var(--color-surface-hover);
+  --ag-range-selection-background-color: rgba(59, 130, 246, 0.1);
+  --ag-range-selection-border-color: rgba(59, 130, 246, 0.3);
+  --ag-cell-horizontal-border: 1px solid var(--color-border-primary);
+  --ag-header-cell-horizontal-border: 1px solid var(--color-border-primary);
+  --ag-row-border-color: var(--color-border-primary);
+  --ag-font-family: inherit;
+  --ag-font-size: 14px;
+  --ag-font-weight: 400;
+  --ag-line-height: 1.5;
+}
+
+/* Custom row classes */
+.ag-row.row-warning {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.ag-row.row-critical {
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.ag-row.row-inactive {
+  background-color: rgba(107, 114, 128, 0.1) !important;
+}
+
+/* Custom cell styling */
+.ag-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+/* Status and priority badges in AG Grid */
+.ag-cell .px-2 {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Percentage and currency formatting */
+.ag-cell .font-mono {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+}
+
+/* Hover effects */
+.ag-row:hover {
+  background-color: var(--color-surface-hover) !important;
+}
+
+/* Selection styling */
+.ag-row.ag-row-selected {
+  background-color: var(--color-surface-hover) !important;
+}
+
+/* Header styling */
+.ag-header-cell {
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Filter styling */
+.ag-floating-filter-body {
+  background-color: var(--color-surface-md);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 4px;
+}
+
+.ag-floating-filter-input {
+  background-color: transparent;
+  color: var(--color-text-and-icons);
+  border: none;
+  outline: none;
+}
+
+.ag-floating-filter-input::placeholder {
+  color: var(--color-text-and-icons);
+  opacity: 0.6;
+}

@@ -19,38 +19,5 @@
         Interactive data visualization with AG Grid
       </p>
     </div>
-
-    {{!-- AG Grid Container --}}
-    <div class="card-hover bg-surface-md rounded-lg border border-border-primary shadow-sm">
-      <div class="p-4 border-b border-border-primary">
-        <div class="flex justify-between items-center">
-          <h2 class="text-xl font-semibold text-titles-and-attributes">Matrix Data</h2>
-          <div class="flex space-x-2">
-            <button class="btn-press px-4 py-2 bg-surface-md hover:bg-surface-hover text-titles-and-attributes rounded-lg border border-border-primary transition-colors" type="button">
-              Export
-            </button>
-            <button class="btn-press px-4 py-2 bg-surface-md hover:bg-surface-hover text-titles-and-attributes rounded-lg border border-border-primary transition-colors" type="button">
-              Filter
-            </button>
-          </div>
-        </div>
-      </div>
-      
-      {{!-- AG Grid Component --}}
-      <AgGrid 
-        @columnDefs={{this.columnDefs}}
-        @rowData={{this.rowData}}
-        @gridOptions={{this.gridOptions}}
-      />
-    </div>
-
-    {{!-- Sample Data Info --}}
-    <div class="mt-6 card-hover bg-surface-md p-4 rounded-lg border border-border-primary">
-      <h3 class="text-lg font-medium text-titles-and-attributes mb-2">Sample Data</h3>
-      <p class="text-text-and-icons">
-        This grid displays sample data from the Matrix. The data includes various metrics and information
-        that can be sorted, filtered, and manipulated using AG Grid's powerful features.
-      </p>
-    </div>
   </div>
 </div>
